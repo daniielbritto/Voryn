@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Voryn — Contato</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue: #1E3A8A; --blue-dark: #162D6E; --blue-light: #EEF2FF;
+      --black: #0A0A0A; --gray-900: #111827; --gray-700: #374151;
+      --gray-500: #6B7280; --gray-200: #E5E7EB; --gray-100: #F9FAFB; --white: #FFFFFF;
+      --font-main: 'Sora', sans-serif; --font-body: 'Inter', sans-serif; --font-mono: 'Space Mono', monospace;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); color: var(--gray-900); background: var(--white); }
+
+    nav { position: sticky; top: 0; left: 0; right: 0; z-index: 100; background: rgba(255,255,255,0.97); border-bottom: 1px solid var(--gray-200); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .nav-logo { font-family: var(--font-main); font-size: 1.5rem; font-weight: 700; color: var(--black); text-decoration: none; }
+    .nav-logo span { color: var(--blue); }
+    .nav-links { display: flex; gap: 8px; align-items: center; }
+    .nav-links a { font-family: var(--font-main); font-size: 0.82rem; font-weight: 500; color: var(--gray-700); text-decoration: none; padding: 6px 14px; border-radius: 4px; letter-spacing: 0.03em; text-transform: uppercase; transition: all 0.2s; }
+    .nav-links a:hover { color: var(--blue); background: var(--blue-light); }
+    .nav-links a.active { color: var(--white); background: var(--blue); }
+    .nav-cta { font-family: var(--font-main); font-size: 0.82rem; font-weight: 600; background: var(--blue); color: var(--white); padding: 9px 22px; border-radius: 4px; text-decoration: none; letter-spacing: 0.03em; text-transform: uppercase; transition: background 0.2s; }
+    .nav-cta:hover { background: var(--blue-dark); }
+
+    .page-hero {
+      background: linear-gradient(135deg, rgba(10,18,50,0.88) 0%, rgba(30,58,138,0.82) 100%),
+                  url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1600&q=80') center/cover no-repeat;
+      background-attachment: fixed;
+      min-height: 380px; display: flex; align-items: center; position: relative; overflow: hidden;
+    }
+    .page-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(93,130,255,0.18) 0%, transparent 60%);
+    }
+    .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 60px 60px; }
+    .page-hero-inner { max-width: 1200px; margin: 0 auto; padding: 70px 40px; position: relative; z-index: 1; }
+    .breadcrumb { font-family: var(--font-main); font-size: 0.72rem; font-weight: 500; color: rgba(255,255,255,0.5); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+    .breadcrumb a { color: rgba(255,255,255,0.5); text-decoration: none; }
+    .breadcrumb::before { content: ''; width: 28px; height: 2px; background: rgba(255,255,255,0.35); display: block; }
+    .page-hero h1 { font-family: var(--font-main); font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 700; color: var(--white); letter-spacing: -1.5px; margin-bottom: 14px; }
+    .page-hero p { font-size: 0.98rem; color: rgba(255,255,255,0.6); max-width: 460px; line-height: 1.7; }
+
+    .section-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .section-eyebrow::before { content: ''; width: 36px; height: 3px; background: var(--blue); border-radius: 2px; }
+    .section-eyebrow span { font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--blue); }
+
+    .contact-section { padding: 100px 0; }
+    .contact-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; align-items: start; }
+
+    .contact-info h2 { font-family: var(--font-main); font-size: 1.9rem; font-weight: 700; color: var(--gray-900); letter-spacing: -0.8px; margin-bottom: 16px; line-height: 1.2; }
+    .contact-info > p { font-size: 0.92rem; color: var(--gray-500); line-height: 1.8; margin-bottom: 40px; }
+
+    .info-block { display: flex; flex-direction: column; gap: 16px; margin-bottom: 36px; }
+    .info-item { display: flex; align-items: center; gap: 18px; padding: 18px 20px; border: 1px solid var(--gray-200); border-radius: 8px; transition: border-color 0.2s, box-shadow 0.2s; }
+    .info-item:hover { border-color: var(--blue); box-shadow: 0 4px 20px rgba(30,58,138,0.08); }
+    .info-icon { width: 42px; height: 42px; background: var(--blue-light); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .info-icon svg { width: 20px; height: 20px; stroke: var(--blue); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .info-label { font-family: var(--font-mono); font-size: 0.62rem; font-weight: 700; color: var(--blue); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 3px; }
+    .info-value { font-size: 0.9rem; color: var(--gray-700); font-weight: 500; }
+
+    .contact-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .cstat { background: var(--gray-900); border-radius: 8px; padding: 22px 20px; }
+    .cstat-num { font-family: var(--font-mono); font-size: 1.8rem; font-weight: 700; color: var(--white); letter-spacing: -1px; line-height: 1; margin-bottom: 5px; }
+    .cstat-num em { color: #93C5FD; font-style: normal; }
+    .cstat-lbl { font-size: 0.75rem; color: rgba(255,255,255,0.45); line-height: 1.4; }
+
+    .form-card { background: var(--gray-100); border: 1px solid var(--gray-200); padding: 48px 44px; border-radius: 12px; }
+    .form-title { font-family: var(--font-main); font-size: 1.3rem; font-weight: 700; color: var(--gray-900); margin-bottom: 6px; letter-spacing: -0.4px; }
+    .form-sub { font-size: 0.85rem; color: var(--gray-500); margin-bottom: 34px; }
+    .form-group { margin-bottom: 18px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+    label { display: block; font-family: var(--font-mono); font-size: 0.62rem; font-weight: 700; color: var(--gray-700); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+    input, select, textarea {
+      width: 100%; padding: 13px 16px;
+      background: var(--white); border: 1.5px solid var(--gray-200);
+      border-radius: 6px; font-family: var(--font-body); font-size: 0.9rem; color: var(--gray-900);
+      outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(30,58,138,0.08); }
+    textarea { resize: vertical; min-height: 120px; }
+    select { appearance: none; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+    .form-submit { width: 100%; padding: 15px; background: var(--blue); color: var(--white); font-family: var(--font-main); font-size: 0.88rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; border: none; border-radius: 6px; cursor: pointer; transition: background 0.2s; margin-top: 6px; }
+    .form-submit:hover { background: var(--blue-dark); }
+
+    .success-msg { display: none; text-align: center; padding: 50px 20px; }
+    .success-icon { width: 64px; height: 64px; background: var(--blue-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
+    .success-icon svg { width: 28px; height: 28px; stroke: var(--blue); fill: none; stroke-width: 2.5; stroke-linecap: round; }
+    .success-msg h4 { font-family: var(--font-main); font-size: 1.2rem; font-weight: 700; color: var(--gray-900); margin-bottom: 8px; }
+    .success-msg p { font-size: 0.9rem; color: var(--gray-500); line-height: 1.7; }
+
+    .faq-section { padding: 90px 0; background: var(--gray-900); }
+    .faq-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; align-items: start; }
+    .faq-left h2 { font-family: var(--font-main); font-size: 1.8rem; font-weight: 700; color: var(--white); letter-spacing: -0.6px; margin-bottom: 14px; line-height: 1.25; }
+    .faq-left p { font-size: 0.9rem; color: rgba(255,255,255,0.4); line-height: 1.75; }
+    .faq-left .section-eyebrow::before { background: rgba(255,255,255,0.15); }
+    .faq-left .section-eyebrow span { color: #93C5FD; }
+    .faq-list { display: flex; flex-direction: column; }
+    .faq-item { border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-btn { width: 100%; background: none; border: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; text-align: left; padding: 22px 0; }
+    .faq-q { font-family: var(--font-main); font-size: 0.95rem; font-weight: 600; color: rgba(255,255,255,0.88); line-height: 1.4; }
+    .faq-chevron { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.3s; }
+    .faq-chevron svg { width: 12px; height: 12px; stroke: rgba(255,255,255,0.5); fill: none; stroke-width: 2.5; stroke-linecap: round; transition: transform 0.3s; }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+    .faq-answer p { font-size: 0.87rem; color: rgba(255,255,255,0.45); line-height: 1.8; padding-bottom: 20px; }
+    .faq-item.open .faq-chevron { background: var(--blue); border-color: var(--blue); }
+    .faq-item.open .faq-chevron svg { transform: rotate(180deg); stroke: white; }
+    .faq-item.open .faq-answer { max-height: 200px; }
+
+    footer { background: var(--gray-900); padding: 60px 0 0; border-top: 1px solid rgba(255,255,255,0.06); }
+    .footer-grid { max-width: 1200px; margin: 0 auto; padding: 0 40px 50px; display: grid; grid-template-columns: 1.8fr 1fr 1fr; gap: 60px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .footer-logo { font-family: var(--font-main); font-size: 1.3rem; font-weight: 700; color: var(--white); text-decoration: none; display: block; margin-bottom: 14px; }
+    .footer-logo span { color: #93C5FD; }
+    .footer-desc { font-size: 0.83rem; color: rgba(255,255,255,0.38); line-height: 1.75; max-width: 260px; }
+    .footer-col-title { font-family: var(--font-mono); font-size: 0.62rem; font-weight: 700; color: rgba(255,255,255,0.28); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 20px; }
+    .footer-col a, .footer-col span { display: block; font-size: 0.84rem; color: rgba(255,255,255,0.52); text-decoration: none; margin-bottom: 10px; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--white); }
+    .footer-bottom { max-width: 1200px; margin: 0 auto; padding: 22px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .footer-copy { font-size: 0.77rem; color: rgba(255,255,255,0.22); }
+
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+
+    /* ─── HAMBURGER ─── */
+    .nav-hamburger {
+      display: none; flex-direction: column; justify-content: center; gap: 5px;
+      width: 40px; height: 40px; background: none; border: none; cursor: pointer;
+      padding: 8px; border-radius: 6px; transition: background 0.2s;
+    }
+    .nav-hamburger:hover { background: var(--blue-light); }
+    .nav-hamburger span {
+      display: block; width: 22px; height: 2px; background: var(--gray-900);
+      border-radius: 2px; transition: all 0.3s;
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ─── MOBILE MENU DRAWER ─── */
+    .mobile-menu {
+      display: flex; flex-direction: column;
+      position: fixed; top: 68px; left: 0; right: 0; bottom: 0;
+      background: rgba(255,255,255,0.99); backdrop-filter: blur(16px);
+      z-index: 99; padding: 32px 28px; gap: 8px;
+      border-top: 1px solid var(--gray-200);
+      visibility: hidden; opacity: 0; transform: translateY(-10px);
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+      pointer-events: none;
+    }
+    .mobile-menu.open { visibility: visible; opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .mobile-menu a {
+      font-family: var(--font-main); font-size: 1.15rem; font-weight: 600;
+      color: var(--gray-900); text-decoration: none; padding: 14px 0;
+      border-bottom: 1px solid var(--gray-200); letter-spacing: -0.2px;
+      transition: color 0.2s;
+    }
+    .mobile-menu a:last-of-type { border-bottom: none; }
+    .mobile-menu a:hover, .mobile-menu a.active { color: var(--blue); }
+    .mobile-menu .mobile-cta {
+      margin-top: 16px; background: var(--blue); color: var(--white) !important;
+      text-align: center; padding: 16px !important; border-radius: 8px;
+      border: none !important; font-size: 0.9rem !important;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+      .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+      .form-row { grid-template-columns: 1fr; }
+      .form-card { padding: 28px 20px; }
+      .faq-inner { grid-template-columns: 1fr; gap: 40px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Voryn</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="sobre.html">Quem Somos</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="contato.html" class="active">Contato</a>
+      </div>
+      <button class="nav-hamburger" id="hamburger" aria-label="Menu" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="contato.html" class="nav-cta">Solicitar Orçamento</a>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="sobre.html">Quem Somos</a>
+    <a href="servicos.html">Serviços</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="contato.html" class="active">Contato</a>
+    <a href="contato.html" class="mobile-cta">Solicitar Orçamento</a>
+  </div>
+
+  <section class="page-hero">
+    <div class="hero-grid"></div>
+    <div class="page-hero-inner">
+      <h1>Vamos construir<br>algo juntos</h1>
+      <p>Conte seu projeto. Nossa equipe responde em até 24h com atenção e objetividade.</p>
+    </div>
+  </section>
+
+  <section class="contact-section">
+    <div class="contact-inner">
+
+      <div class="contact-info">
+        <div class="section-eyebrow reveal"><span>Fale Conosco</span></div>
+        <h2 class="reveal reveal-delay-1">Inicie seu projeto com a Voryn</h2>
+        <p class="reveal reveal-delay-2">Tem um projeto em mente? Nossa equipe está pronta para atender você com atenção e agilidade.</p>
+
+        <div class="info-block">
+          <div class="info-item reveal reveal-delay-1">
+            <div class="info-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div class="info-label">E-mail</div>
+              <div class="info-value">voryn.suporte@gmail.com</div>
+            </div>
+          </div>
+          <div class="info-item reveal reveal-delay-2">
+            <div class="info-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.2a2 2 0 012-2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
+            </div>
+            <div>
+              <div class="info-label">WhatsApp</div>
+              <div class="info-value">(11) 99999-0000</div>
+            </div>
+          </div>
+          <div class="info-item reveal reveal-delay-3">
+            <div class="info-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div class="info-label">Tempo de Resposta</div>
+              <div class="info-value">Até 24 horas úteis</div>
+            </div>
+          </div>
+          <div class="info-item reveal reveal-delay-4">
+            <div class="info-icon">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div>
+              <div class="info-label">Atendimento</div>
+              <div class="info-value">Segunda a Sexta, 9h às 18h</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-stats reveal">
+          <div class="cstat">
+            <div class="cstat-num">+200<em>.</em></div>
+            <div class="cstat-lbl">Projetos entregues</div>
+          </div>
+          <div class="cstat">
+            <div class="cstat-num">98<em>%</em></div>
+            <div class="cstat-lbl">Clientes satisfeitos</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card reveal">
+        <div id="form-content">
+          <div class="form-title">Solicite um orçamento</div>
+          <div class="form-sub">Preencha o formulário e entraremos em contato em breve.</div>
+          <form id="contact-form" onsubmit="handleSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nome">Nome completo</label>
+                <input type="text" id="nome" name="nome" placeholder="Seu nome" required/>
+              </div>
+              <div class="form-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" placeholder="seu@email.com" required/>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="telefone">Telefone / WhatsApp</label>
+                <input type="tel" id="telefone" name="telefone" placeholder="(21) 99999-9999"/>
+              </div>
+              <div class="form-group">
+                <label for="servico">Serviço de interesse</label>
+                <select id="servico" name="servico">
+                  <option value="">Selecione...</option>
+                  <option>Criação de Site</option>
+                  <option>Dashboard de Gestão</option>
+                  <option>Aplicação Personalizada</option>
+                  <option>Suporte e Manutenção</option>
+                  <option>Outro</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="orcamento">Faixa de investimento</label>
+              <select id="orcamento" name="orcamento">
+                <option value="">Selecione...</option>
+                <option>Até R$ 2.000</option>
+                <option>R$ 2.000 – R$ 5.000</option>
+                <option>R$ 5.000 – R$ 10.000</option>
+                <option>Acima de R$ 10.000</option>
+                <option>Ainda não sei</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="mensagem">Descreva seu projeto</label>
+              <textarea id="mensagem" name="mensagem" placeholder="Conte um pouco sobre o seu negócio e o que precisa..." required></textarea>
+            </div>
+            <button type="submit" class="form-submit">Enviar Mensagem &rarr;</button>
+          </form>
+        </div>
+        <div class="success-msg" id="success-msg">
+          <div class="success-icon">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h4>Mensagem enviada!</h4>
+          <p>Recebemos sua solicitação e entraremos em contato em até 24 horas úteis.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-section">
+    <div class="faq-inner">
+      <div class="faq-left">
+        <div class="section-eyebrow reveal"><span>Dúvidas</span></div>
+        <h2 class="reveal reveal-delay-1">Perguntas frequentes</h2>
+        <p class="reveal reveal-delay-2">Não encontrou a resposta? Fale direto com a gente pelo formulário acima.</p>
+      </div>
+      <div class="faq-list reveal reveal-delay-1">
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span class="faq-q">Quanto tempo leva para desenvolver um site?</span>
+            <span class="faq-chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="faq-answer"><p>Sites institucionais levam de 2 a 4 semanas. Dashboards e aplicações personalizadas variam de 4 a 12 semanas conforme a complexidade.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span class="faq-q">Vocês oferecem suporte após a entrega?</span>
+            <span class="faq-chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="faq-answer"><p>Sim! Oferecemos planos de suporte e manutenção contínuos. Todo projeto inclui um período inicial de suporte gratuito para ajustes pós-entrega.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span class="faq-q">Como funciona o pagamento?</span>
+            <span class="faq-chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="faq-answer"><p>Trabalhamos com entrada + parcelas ao longo do projeto. Aceitamos Pix, boleto e cartão. O modelo exato é definido na proposta.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span class="faq-q">Atendem fora do Rio de Janeiro?</span>
+            <span class="faq-chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="faq-answer"><p>Sim! Atendemos clientes em todo o Brasil de forma 100% remota, com reuniões por videochamada e comunicação ágil.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span class="faq-q">Preciso ter um design pronto para contratar?</span>
+            <span class="faq-chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="faq-answer"><p>Não! Cuidamos de todo o processo, do design à entrega. Você só precisa nos contar sobre seu negócio — nós fazemos o resto.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="footer-logo">Voryn</a>
+        <p class="footer-desc">Tecnologia sob medida para empresas que querem crescer com inteligência e eficiência.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Navegação</div>
+        <a href="sobre.html">Quem Somos</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="contato.html">Contato</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contato</div>
+        <span>voryn.suporte@gmail.com</span>
+        <span>(11) 99999-0000</span>
+        <span>Rio de Janeiro, RJ</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Voryn Tecnologia. Todos os direitos reservados.</div>
+      <div class="footer-copy">Rio de Janeiro · Brasil</div>
+    </div>
+  </footer>
+
+  <script>
+    async function handleSubmit(e) {
+      e.preventDefault();
+      const btn = document.querySelector('.form-submit');
+      btn.textContent = 'Enviando...';
+      btn.disabled = true;
+      try {
+        const res = await fetch('https://formspree.io/f/xbdzvlal', {
+          method: 'POST',
+          body: new FormData(e.target),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (res.ok) {
+          document.getElementById('form-content').style.display = 'none';
+          document.getElementById('success-msg').style.display = 'block';
+        } else {
+          btn.textContent = 'Enviar Mensagem →';
+          btn.disabled = false;
+          alert('Erro ao enviar. Tente novamente ou entre em contato pelo WhatsApp.');
+        }
+      } catch(err) {
+        btn.textContent = 'Enviar Mensagem →';
+        btn.disabled = false;
+        alert('Erro de conexão. Verifique sua internet e tente novamente.');
+      }
+    }
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } else { e.target.classList.remove('visible'); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    // ── Mobile Menu ──────────────────────────────────────────────
+    function toggleMenu() {
+      var btn  = document.getElementById('hamburger');
+      var menu = document.getElementById('mobileMenu');
+      if (!btn || !menu) return;
+      var isOpen = menu.classList.contains('open');
+      btn.classList.toggle('open', !isOpen);
+      menu.classList.toggle('open', !isOpen);
+      document.body.style.overflow = isOpen ? '' : 'hidden';
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('.mobile-menu a').forEach(function(a) {
+        a.addEventListener('click', function() {
+          var btn  = document.getElementById('hamburger');
+          var menu = document.getElementById('mobileMenu');
+          if (btn)  btn.classList.remove('open');
+          if (menu) menu.classList.remove('open');
+          document.body.style.overflow = '';
+        });
+      });
+    });
+
+  </script>
+</body>
+</html>

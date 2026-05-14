@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Voryn — Tecnologia que Transforma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #1E3A8A;
+      --blue-dark: #162D6E;
+      --blue-light: #EEF2FF;
+      --black: #0A0A0A;
+      --gray-900: #111827;
+      --gray-700: #374151;
+      --gray-500: #6B7280;
+      --gray-200: #E5E7EB;
+      --gray-100: #F9FAFB;
+      --white: #FFFFFF;
+      --font-main: 'Sora', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); color: var(--gray-900); background: var(--white); }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.97);
+      border-bottom: 1px solid var(--gray-200);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px; height: 68px;
+    }
+    .nav-logo { font-family: var(--font-main); font-size: 1.5rem; font-weight: 700; color: var(--black); text-decoration: none; letter-spacing: -0.5px; }
+    .nav-links { display: flex; align-items: center; gap: 8px; }
+    .nav-links a {
+      font-family: var(--font-main); font-size: 0.82rem; font-weight: 500;
+      color: var(--gray-700); text-decoration: none; padding: 6px 14px;
+      border-radius: 4px; letter-spacing: 0.03em; text-transform: uppercase;
+      transition: all 0.2s;
+    }
+    .nav-links a:hover { color: var(--blue); background: var(--blue-light); }
+    .nav-links a.active {
+      color: var(--white); background: var(--blue);
+    }
+    .nav-cta {
+      font-family: var(--font-main); font-size: 0.82rem; font-weight: 600;
+      background: var(--blue); color: var(--white);
+      padding: 9px 22px; border-radius: 4px; text-decoration: none;
+      letter-spacing: 0.03em; text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--blue-dark); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(to bottom, rgba(10,10,10,0.62) 0%, rgba(10,10,10,0.45) 60%, rgba(10,10,10,0.7) 100%),
+        url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=1600&q=80') center/cover no-repeat fixed;
+      display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+      padding: 120px 0 80px;
+    }
+    .hero-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; width: 100%; }
+    .hero-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(30,58,138,0.18); border: 1px solid rgba(30,58,138,0.4);
+      color: #93C5FD; font-family: var(--font-main);
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 2px; margin-bottom: 28px;
+    }
+    .hero-label::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); display: block;
+    }
+    .hero h1 {
+      font-family: var(--font-main); font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 700; color: var(--white); line-height: 1.12; letter-spacing: -1.5px;
+      max-width: 680px; margin-bottom: 22px;
+    }
+    .hero h1 em { font-style: normal; color: #93C5FD; }
+    .hero p {
+      font-size: 1.08rem; color: rgba(255,255,255,0.75); font-weight: 300;
+      max-width: 520px; line-height: 1.7; margin-bottom: 42px;
+    }
+    .hero-actions { display: flex; gap: 14px; align-items: center; }
+    .btn-primary {
+      background: var(--blue); color: var(--white);
+      font-family: var(--font-main); font-size: 0.85rem; font-weight: 600;
+      padding: 14px 32px; border-radius: 4px; text-decoration: none;
+      letter-spacing: 0.04em; text-transform: uppercase; transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--blue-dark); }
+    .btn-ghost {
+      color: rgba(255,255,255,0.8); font-family: var(--font-main); font-size: 0.85rem;
+      font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 6px;
+      letter-spacing: 0.03em; transition: color 0.2s;
+    }
+    .btn-ghost:hover { color: #fff; }
+    .btn-ghost::after { content: '→'; font-size: 1rem; }
+
+    /* ─── STATS BAR ─── */
+    .stats-bar {
+      background: var(--gray-900); padding: 0;
+    }
+    .stats-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 40px;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+    }
+    .stat-item {
+      padding: 36px 40px;
+      border-right: 1px solid rgba(255,255,255,0.15);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-number {
+      font-family: var(--font-mono); font-size: 2.2rem; font-weight: 700;
+      color: var(--blue); letter-spacing: -1px; margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: 0.82rem; color: rgba(255,255,255,0.7); font-weight: 400; letter-spacing: 0.02em;
+    }
+
+    /* ─── ABOUT STRIP ─── */
+    .about-strip { background: transparent; padding: 90px 0; }
+    .about-strip-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 40px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    .section-eyebrow {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+    }
+    .section-eyebrow::before {
+      content: ''; width: 36px; height: 4px; background: var(--blue); border-radius: 2px; display: block;
+    }
+    .section-eyebrow span {
+      font-family: var(--font-main); font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue);
+    }
+    .about-strip h2 {
+      font-family: var(--font-main); font-size: 2rem; font-weight: 700;
+      color: var(--gray-900); letter-spacing: -0.8px; line-height: 1.25; margin-bottom: 18px;
+    }
+    .about-strip p {
+      font-size: 0.95rem; color: var(--gray-500); line-height: 1.75; margin-bottom: 12px;
+    }
+    .about-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--font-main); font-size: 0.82rem; font-weight: 600;
+      color: var(--blue); text-decoration: none; letter-spacing: 0.04em;
+      text-transform: uppercase; margin-top: 16px; transition: gap 0.2s;
+    }
+    .about-link:hover { gap: 10px; }
+    .about-link::after { content: '→'; }
+    .about-visual {
+      background: var(--gray-100); border: 1px solid var(--gray-200);
+      border-radius: 4px; padding: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    }
+    .mini-stat {
+      background: var(--white); border: 1px solid var(--gray-200);
+      padding: 24px 20px; border-radius: 4px;
+    }
+    .mini-stat:first-child { background: var(--blue); border-color: var(--blue); }
+    .mini-stat:first-child .mini-num { color: var(--white); }
+    .mini-stat:first-child .mini-lbl { color: rgba(255,255,255,0.75); }
+    .mini-num {
+      font-family: var(--font-mono); font-size: 1.6rem; font-weight: 700;
+      color: var(--gray-900); letter-spacing: -0.5px;
+    }
+    .mini-lbl { font-size: 0.78rem; color: var(--gray-500); margin-top: 4px; line-height: 1.4; }
+
+    /* ─── SERVICES PREVIEW ─── */
+    .services-preview { background: transparent; padding: 90px 0; }
+    .services-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+    .section-header { margin-bottom: 50px; }
+    .section-header h2 {
+      font-family: var(--font-main); font-size: 2rem; font-weight: 700;
+      color: var(--gray-900); letter-spacing: -0.8px; margin-bottom: 12px;
+    }
+    .section-header p { font-size: 0.95rem; color: var(--gray-500); max-width: 480px; line-height: 1.65; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .service-card {
+      background: var(--white); padding: 40px 32px;
+      border: 1px solid var(--gray-200); border-radius: 8px; overflow: hidden;
+      transition: box-shadow 0.25s, transform 0.25s, border-color 0.25s;
+      cursor: default;
+    }
+    .service-card:hover {
+      box-shadow: 0 12px 40px rgba(12,110,95,0.12);
+      transform: translateY(-4px);
+      border-color: var(--blue);
+    }
+    .service-card:hover .sc-icon { background: var(--blue); color: var(--white); }
+    .service-card:hover .sc-title { color: var(--blue); }
+    .sc-icon {
+      width: 44px; height: 44px; background: var(--blue-light); color: var(--blue);
+      border-radius: 4px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; margin-bottom: 24px; transition: all 0.25s;
+    }
+    .sc-title {
+      font-family: var(--font-main); font-size: 1.1rem; font-weight: 600;
+      color: var(--gray-900); margin-bottom: 12px; transition: color 0.25s;
+    }
+    .sc-desc { font-size: 0.88rem; color: var(--gray-500); line-height: 1.65; transition: color 0.25s; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--gray-900); padding: 50px 0 30px;
+    }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 40px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 20px;
+    }
+    .footer-logo {
+      font-family: var(--font-main); font-size: 1.3rem; font-weight: 700;
+      color: var(--white); text-decoration: none;
+    }
+    .footer-logo span { color: var(--blue); }
+    .footer-copy { font-size: 0.8rem; color: var(--gray-500); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a {
+      font-size: 0.8rem; color: var(--gray-500); text-decoration: none;
+      font-family: var(--font-main); text-transform: uppercase; letter-spacing: 0.06em;
+      font-weight: 500; transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--white); }
+
+
+    /* ─── HAMBURGER ─── */
+    .nav-hamburger {
+      display: none; flex-direction: column; justify-content: center; gap: 5px;
+      width: 40px; height: 40px; background: none; border: none; cursor: pointer;
+      padding: 8px; border-radius: 6px; transition: background 0.2s;
+    }
+    .nav-hamburger:hover { background: var(--blue-light); }
+    .nav-hamburger span {
+      display: block; width: 22px; height: 2px; background: var(--gray-900);
+      border-radius: 2px; transition: all 0.3s;
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ─── MOBILE MENU DRAWER ─── */
+    .mobile-menu {
+      display: flex; flex-direction: column;
+      position: fixed; top: 68px; left: 0; right: 0; bottom: 0;
+      background: rgba(255,255,255,0.99); backdrop-filter: blur(16px);
+      z-index: 99; padding: 32px 28px; gap: 8px;
+      border-top: 1px solid var(--gray-200);
+      visibility: hidden; opacity: 0; transform: translateY(-10px);
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+      pointer-events: none;
+    }
+    .mobile-menu.open { visibility: visible; opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .mobile-menu a {
+      font-family: var(--font-main); font-size: 1.15rem; font-weight: 600;
+      color: var(--gray-900); text-decoration: none; padding: 14px 0;
+      border-bottom: 1px solid var(--gray-200); letter-spacing: -0.2px;
+      transition: color 0.2s;
+    }
+    .mobile-menu a:last-of-type { border-bottom: none; }
+    .mobile-menu a:hover, .mobile-menu a.active { color: var(--blue); }
+    .mobile-menu .mobile-cta {
+      margin-top: 16px; background: var(--blue); color: var(--white) !important;
+      text-align: center; padding: 16px !important; border-radius: 8px;
+      border: none !important; font-size: 0.9rem !important;
+    }
+
+    @media (max-width: 768px) {
+      .nav-inner { padding: 0 20px; }
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+      .hero-inner { padding: 0 20px; }
+      .stats-inner { grid-template-columns: 1fr; }
+      .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.15); }
+      .about-strip-inner { grid-template-columns: 1fr; gap: 40px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(48px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Voryn</a>
+      <div class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="sobre.html">Quem Somos</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="contato.html">Contato</a>
+      </div>
+      <button class="nav-hamburger" id="hamburger" aria-label="Menu" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="contato.html" class="nav-cta">Solicitar Orçamento</a>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" class="active">Home</a>
+    <a href="sobre.html">Quem Somos</a>
+    <a href="servicos.html">Serviços</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="contato.html">Contato</a>
+    <a href="contato.html" class="mobile-cta">Solicitar Orçamento</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-label">Tecnologia & Vendas</div>
+      <h1>A agência que une <em>tecnologia</em> e vendas para crescer mais</h1>
+      <p>Desenvolvemos sites, sistemas e estratégias de marketing digital para empresas que querem vender mais, organizar melhor e escalar com inteligência.</p>
+      <div class="hero-actions">
+        <a href="contato.html" class="btn-primary">Solicitar Orçamento</a>
+        <a href="servicos.html" class="btn-ghost">Conhecer serviços</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item reveal reveal-delay-1">
+        <div class="stat-number">+200</div>
+        <div class="stat-label">Projetos entregues</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <div class="stat-number">98%</div>
+        <div class="stat-label">Satisfação dos clientes</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-3">
+        <div class="stat-number">5 anos</div>
+        <div class="stat-label">De experiência no mercado</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ESCALAR NEGÓCIO -->
+  <section style="padding:90px 0;">
+    <div style="max-width:1200px; margin:0 auto; padding:0 40px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center;">
+        <div>
+          <div class="section-eyebrow reveal"><span>Por que a Voryn</span></div>
+          <h2 class="reveal reveal-delay-1" style="font-family:var(--font-main); font-size:2rem; font-weight:700; color:var(--gray-900); letter-spacing:-0.8px; line-height:1.2; margin-bottom:20px;">Tecnologia e estratégia de vendas sob o mesmo teto</h2>
+          <p class="reveal reveal-delay-2" style="font-size:0.95rem; color:var(--gray-500); line-height:1.8; margin-bottom:16px;">A Voryn é a agência completa que seu negócio precisa. Unimos desenvolvimento de sistemas com gestão de tráfego pago, marketing de conteúdo e automação de vendas — tudo integrado para gerar resultados reais.</p>
+          <p style="font-size:0.95rem; color:var(--gray-500); line-height:1.8; margin-bottom:32px;">De salões de beleza a e-commerces, de restaurantes a escritórios: entregamos tecnologia e estratégia para você vender mais com menos esforço.</p>
+          <div style="display:flex; flex-direction:column; gap:14px; margin-bottom:36px;">
+            <div class="reveal reveal-delay-1" style="display:flex; align-items:center; gap:14px;">
+              <div style="width:36px; height:36px; background:var(--blue-light); border-radius:6px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              </div>
+              <span style="font-size:0.9rem; color:var(--gray-700); font-weight:500;">Tráfego pago e conteúdo para atrair clientes todos os dias</span>
+            </div>
+            <div class="reveal reveal-delay-2" style="display:flex; align-items:center; gap:14px;">
+              <div style="width:36px; height:36px; background:var(--blue-light); border-radius:6px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              </div>
+              <span style="font-size:0.9rem; color:var(--gray-700); font-weight:500;">Sistemas e automações que organizam e escalam sua operação</span>
+            </div>
+            <div class="reveal reveal-delay-3" style="display:flex; align-items:center; gap:14px;">
+              <div style="width:36px; height:36px; background:var(--blue-light); border-radius:6px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <span style="font-size:0.9rem; color:var(--gray-700); font-weight:500;">CRM e automação de vendas para fechar mais negócios</span>
+            </div>
+          </div>
+          <a href="sobre.html" class="about-link">Conheça nossa história</a>
+        </div>
+        <div class="reveal" style="position:relative;">
+          <img src="projeto-destaque.jpg" alt="Site profissional criado pela Voryn" style="width:100%; border-radius:12px; display:block; object-fit:cover; height:460px;"/>
+          <div style="position:absolute; bottom:-20px; left:-20px; background:var(--gray-900); border-radius:10px; padding:20px 24px; min-width:180px; box-shadow:0 8px 30px rgba(0,0,0,0.2);">
+            <div style="font-family:var(--font-mono); font-size:1.8rem; font-weight:700; color:var(--white); line-height:1;">+200</div>
+            <div style="font-size:0.75rem; color:rgba(255,255,255,0.5); margin-top:4px;">projetos entregues</div>
+          </div>
+          <div style="position:absolute; top:-16px; right:-16px; background:var(--blue); border-radius:10px; padding:18px 22px; box-shadow:0 8px 30px rgba(30,58,138,0.35);">
+            <div style="font-family:var(--font-mono); font-size:1.6rem; font-weight:700; color:var(--white); line-height:1;">98%</div>
+            <div style="font-size:0.72rem; color:rgba(255,255,255,0.75); margin-top:3px;">satisfação</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUEM ATENDEMOS -->
+  <section style="padding:90px 0; background:var(--gray-900); overflow:hidden;">
+    <div style="max-width:1200px; margin:0 auto; padding:0 40px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center;">
+        <div style="position:relative;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&q=80" alt="Negócios" style="width:100%; height:200px; object-fit:cover; border-radius:10px;"/>
+            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&q=80" alt="Gestão" style="width:100%; height:200px; object-fit:cover; border-radius:10px; margin-top:24px;"/>
+            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=400&q=80" alt="Equipe" style="width:100%; height:200px; object-fit:cover; border-radius:10px; margin-top:-24px;"/>
+            <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=400&q=80" alt="Reunião" style="width:100%; height:200px; object-fit:cover; border-radius:10px;"/>
+          </div>
+        </div>
+        <div>
+          <div class="section-eyebrow reveal" style="margin-bottom:20px;"><span style="color:#93C5FD;">Quem atendemos</span></div>
+          <h2 class="reveal reveal-delay-1" style="font-family:var(--font-main); font-size:1.9rem; font-weight:700; color:var(--white); letter-spacing:-0.7px; line-height:1.2; margin-bottom:20px;">Para qualquer negócio que quer crescer</h2>
+          <p class="reveal reveal-delay-2" style="font-size:0.93rem; color:rgba(255,255,255,0.55); line-height:1.8; margin-bottom:36px;">Atendemos empresas de todos os segmentos. Se você precisa de mais organização, mais vendas ou mais controle — temos uma solução para você.</p>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div class="reveal reveal-delay-1" style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:16px 18px;">
+              <div style="font-family:var(--font-main); font-size:0.9rem; font-weight:600; color:var(--white); margin-bottom:4px;">Salões & Estética</div>
+              <div style="font-size:0.78rem; color:rgba(255,255,255,0.4);">Agendamento e controle de caixa</div>
+            </div>
+            <div class="reveal reveal-delay-2" style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:16px 18px;">
+              <div style="font-family:var(--font-main); font-size:0.9rem; font-weight:600; color:var(--white); margin-bottom:4px;">Bares & Restaurantes</div>
+              <div style="font-size:0.78rem; color:rgba(255,255,255,0.4);">Gestão de pedidos e estoque</div>
+            </div>
+            <div class="reveal reveal-delay-3" style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:16px 18px;">
+              <div style="font-family:var(--font-main); font-size:0.9rem; font-weight:600; color:var(--white); margin-bottom:4px;">Escritórios & Clínicas</div>
+              <div style="font-size:0.78rem; color:rgba(255,255,255,0.4);">Sites profissionais e sistemas internos</div>
+            </div>
+            <div class="reveal reveal-delay-4" style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:16px 18px;">
+              <div style="font-family:var(--font-main); font-size:0.9rem; font-weight:600; color:var(--white); margin-bottom:4px;">E-commerces & Lojas</div>
+              <div style="font-size:0.78rem; color:rgba(255,255,255,0.4);">Plataformas de venda e dashboards</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES PREVIEW -->
+  <section class="services-preview">
+    <div class="services-inner">
+      <div class="section-header">
+        <div class="section-eyebrow reveal"><span>O que fazemos</span></div>
+        <h2 class="reveal reveal-delay-1">Tecnologia + Marketing em um só lugar</h2>
+        <p>Desenvolvemos, gerenciamos e escalamos. Desde o site até a campanha que traz clientes — tudo integrado para o seu crescimento.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal reveal-delay-4">
+          <div style="margin:-40px -32px 28px; overflow:hidden; border-radius:8px 8px 0 0; height:160px;">
+            <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=600&q=80" alt="Criação de Sites" style="width:100%;height:100%;object-fit:cover;transition:transform 0.4s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'"/>
+          </div>
+          <div class="sc-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+          </div>
+          <div class="sc-title">Criação de Sites</div>
+          <div class="sc-desc">Sites institucionais modernos, rápidos e responsivos que representam sua empresa com autoridade.</div>
+        </div>
+        <div class="service-card reveal reveal-delay-1">
+          <div style="margin:-40px -32px 28px; overflow:hidden; border-radius:8px 8px 0 0; height:160px;">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80" alt="Dashboards" style="width:100%;height:100%;object-fit:cover;transition:transform 0.4s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'"/>
+          </div>
+          <div class="sc-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><polyline points="7 10 10 7 13 10 17 6"/></svg>
+          </div>
+          <div class="sc-title">Dashboards de Gestão</div>
+          <div class="sc-desc">Sistemas inteligentes para controle financeiro, agendamento, clientes e muito mais.</div>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <div style="margin:-40px -32px 28px; overflow:hidden; border-radius:8px 8px 0 0; height:160px;">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80" alt="Aplicações" style="width:100%;height:100%;object-fit:cover;transition:transform 0.4s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'"/>
+          </div>
+          <div class="sc-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
+          </div>
+          <div class="sc-title">Aplicações Personalizadas</div>
+          <div class="sc-desc">Desenvolvemos aplicações sob medida para automatizar e escalar processos do seu negócio.</div>
+        </div>
+
+      </div>
+
+      <!-- MARKETING SERVICES -->
+      <div style="margin-top:60px; padding-top:60px; border-top:1px solid var(--gray-200);">
+        <div class="section-eyebrow reveal" style="margin-bottom:12px;"><span>Marketing & Vendas</span></div>
+        <h3 class="reveal reveal-delay-1" style="font-family:var(--font-main); font-size:1.4rem; font-weight:700; color:var(--gray-900); letter-spacing:-0.5px; margin-bottom:40px;">Estratégias para vender mais todos os dias</h3>
+        <div class="services-grid">
+
+          <div class="service-card reveal reveal-delay-1">
+            <div style="margin:-40px -32px 28px; overflow:hidden; border-radius:8px 8px 0 0; height:160px;">
+              <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=600&q=80" alt="Tráfego Pago" style="width:100%;height:100%;object-fit:cover;transition:transform 0.4s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'"/>
+            </div>
+            <div class="sc-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </div>
+            <div class="sc-title">Tráfego Pago</div>
+            <div class="sc-desc">Gestão de campanhas no Google Ads e Meta Ads para atrair clientes qualificados e gerar resultados mensuráveis.</div>
+          </div>
+
+          <div class="service-card reveal reveal-delay-2">
+            <div style="margin:-40px -32px 28px; overflow:hidden; border-radius:8px 8px 0 0; height:160px;">
+              <img src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=600&q=80" alt="Marketing de Conteúdo" style="width:100%;height:100%;object-fit:cover;transition:transform 0.4s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'"/>
+            </div>
+            <div class="sc-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </div>
+            <div class="sc-title">Marketing de Conteúdo</div>
+            <div class="sc-desc">Estratégia e produção de conteúdo para redes sociais que posiciona sua marca e atrai seguidores que viram clientes.</div>
+          </div>
+
+          <div class="service-card reveal reveal-delay-3">
+            <div style="margin:-40px -32px 28px; overflow:hidden; border-radius:8px 8px 0 0; height:160px;">
+              <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?w=600&q=80" alt="Consultoria de Vendas" style="width:100%;height:100%;object-fit:cover;transition:transform 0.4s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'"/>
+            </div>
+            <div class="sc-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            </div>
+            <div class="sc-title">Consultoria de Vendas</div>
+            <div class="sc-desc">Diagnóstico completo do seu funil, definição de estratégia comercial e acompanhamento para aumentar sua taxa de conversão.</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- COMO TRABALHAMOS -->
+  <section style="padding: 90px 0; background: var(--gray-900);">
+    <div style="max-width:1200px; margin:0 auto; padding:0 40px;">
+      <div class="section-eyebrow reveal" style="margin-bottom:20px;">
+        <span style="color:var(--blue);">Como trabalhamos</span>
+      </div>
+      <h2 class="reveal reveal-delay-1" style="font-family:var(--font-main); font-size:1.8rem; font-weight:700; color:var(--white); letter-spacing:-0.6px; margin-bottom:50px;">Do briefing à entrega</h2>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0; position:relative;">
+        <div style="position:absolute; top:32px; left:calc(16.66% + 20px); right:calc(16.66% + 20px); height:2px; background:rgba(30,58,138,0.4); z-index:0;"></div>
+        <div class="reveal reveal-delay-1" style="padding:0 32px 0 0; position:relative; z-index:1;">
+          <div style="width:56px; height:56px; background:var(--blue); border-radius:8px; display:flex; align-items:center; justify-content:center; margin-bottom:24px;">
+            <span style="font-family:var(--font-main); font-size:1rem; font-weight:700; color:var(--white);">01</span>
+          </div>
+          <h3 style="font-family:var(--font-main); font-size:1.05rem; font-weight:700; color:var(--white); margin-bottom:10px;">Diagnóstico</h3>
+          <p style="font-size:0.88rem; color:rgba(255,255,255,0.55); line-height:1.7;">Entendemos o seu negócio, mapeamos as necessidades e definimos os objetivos do projeto em conjunto.</p>
+        </div>
+        <div class="reveal reveal-delay-2" style="padding:0 32px; position:relative; z-index:1;">
+          <div style="width:56px; height:56px; background:var(--blue); border-radius:8px; display:flex; align-items:center; justify-content:center; margin-bottom:24px;">
+            <span style="font-family:var(--font-main); font-size:1rem; font-weight:700; color:var(--white);">02</span>
+          </div>
+          <h3 style="font-family:var(--font-main); font-size:1.05rem; font-weight:700; color:var(--white); margin-bottom:10px;">Desenvolvimento</h3>
+          <p style="font-size:0.88rem; color:rgba(255,255,255,0.55); line-height:1.7;">Projetamos e construímos a solução com foco em performance, clareza e experiência do usuário.</p>
+        </div>
+        <div class="reveal reveal-delay-3" style="padding:0 0 0 32px; position:relative; z-index:1;">
+          <div style="width:56px; height:56px; background:var(--blue); border-radius:8px; display:flex; align-items:center; justify-content:center; margin-bottom:24px;">
+            <span style="font-family:var(--font-main); font-size:1rem; font-weight:700; color:var(--white);">03</span>
+          </div>
+          <h3 style="font-family:var(--font-main); font-size:1.05rem; font-weight:700; color:var(--white); margin-bottom:10px;">Entrega & Suporte</h3>
+          <p style="font-size:0.88rem; color:rgba(255,255,255,0.55); line-height:1.7;">Entregamos com treinamento e continuamos ao seu lado para garantir o sucesso do projeto a longo prazo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div style="background:var(--gray-900); padding: 0 40px;">
+    <div style="max-width:1200px; margin:0 auto; border-top:1px solid rgba(255,255,255,0.1);"></div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer style="background:var(--gray-900); padding:70px 0 0;">
+    <div style="max-width:1200px; margin:0 auto; padding:0 40px;">
+      <div style="display:grid; grid-template-columns:1.8fr 1fr 1fr 1fr; gap:60px; padding-bottom:50px; border-bottom:1px solid rgba(255,255,255,0.08);">
+        <div>
+          <a href="index.html" class="footer-logo" style="display:block; margin-bottom:16px;">Voryn</a>
+          <p style="font-size:0.85rem; color:rgba(255,255,255,0.45); line-height:1.7; max-width:260px;">Tecnologia sob medida para empresas que querem crescer com inteligência e eficiência.</p>
+          <div style="margin-top:24px; display:flex; gap:12px;">
+            <a href="contato.html" style="display:inline-block; background:var(--blue); color:var(--white); font-family:var(--font-main); font-size:0.75rem; font-weight:600; padding:8px 18px; border-radius:4px; text-decoration:none; letter-spacing:0.04em; text-transform:uppercase;">Fale conosco</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-family:var(--font-main); font-size:0.72rem; font-weight:600; color:rgba(255,255,255,0.3); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:20px;">Empresa</div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <a href="sobre.html" style="font-size:0.85rem; color:rgba(255,255,255,0.6); text-decoration:none; font-family:var(--font-main); transition:color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.6)'">Quem Somos</a>
+            <a href="servicos.html" style="font-size:0.85rem; color:rgba(255,255,255,0.6); text-decoration:none; font-family:var(--font-main);" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.6)'">Serviços</a>
+            <a href="dashboard.html" style="font-size:0.85rem; color:rgba(255,255,255,0.6); text-decoration:none; font-family:var(--font-main);" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.6)'">Dashboard</a>
+            <a href="contato.html" style="font-size:0.85rem; color:rgba(255,255,255,0.6); text-decoration:none; font-family:var(--font-main);" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.6)'">Contato</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-family:var(--font-main); font-size:0.72rem; font-weight:600; color:rgba(255,255,255,0.3); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:20px;">Soluções</div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <span style="font-size:0.85rem; color:rgba(255,255,255,0.6); font-family:var(--font-main);">Criação de Sites</span>
+            <span style="font-size:0.85rem; color:rgba(255,255,255,0.6); font-family:var(--font-main);">Dashboards</span>
+            <span style="font-size:0.85rem; color:rgba(255,255,255,0.6); font-family:var(--font-main);">Aplicações Web</span>
+            <span style="font-size:0.85rem; color:rgba(255,255,255,0.6); font-family:var(--font-main);">Suporte Técnico</span>
+          </div>
+        </div>
+        <div>
+          <div style="font-family:var(--font-main); font-size:0.72rem; font-weight:600; color:rgba(255,255,255,0.3); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:20px;">Contato</div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <span style="font-size:0.85rem; color:rgba(255,255,255,0.6); font-family:var(--font-main);">voryn.suporte@gmail.com</span>
+            <span style="font-size:0.85rem; color:rgba(255,255,255,0.6); font-family:var(--font-main);">(11) 99999-0000</span>
+            <span style="font-size:0.85rem; color:rgba(255,255,255,0.6); font-family:var(--font-main);">Rio de Janeiro, RJ</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:24px 0; flex-wrap:wrap; gap:12px;">
+        <div style="font-size:0.78rem; color:rgba(255,255,255,0.3);">© 2026 Voryn Tecnologia. Todos os direitos reservados.</div>
+        <div style="font-size:0.78rem; color:rgba(255,255,255,0.3); font-family:var(--font-main);">Rio de Janeiro · Brasil</div>
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+    // Scroll Reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        } else {
+          entry.target.classList.remove('visible');
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    revealEls.forEach(el => observer.observe(el));
+    // ── Mobile Menu ──────────────────────────────────────────────
+    function toggleMenu() {
+      var btn  = document.getElementById('hamburger');
+      var menu = document.getElementById('mobileMenu');
+      if (!btn || !menu) return;
+      var isOpen = menu.classList.contains('open');
+      btn.classList.toggle('open', !isOpen);
+      menu.classList.toggle('open', !isOpen);
+      document.body.style.overflow = isOpen ? '' : 'hidden';
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('.mobile-menu a').forEach(function(a) {
+        a.addEventListener('click', function() {
+          var btn  = document.getElementById('hamburger');
+          var menu = document.getElementById('mobileMenu');
+          if (btn)  btn.classList.remove('open');
+          if (menu) menu.classList.remove('open');
+          document.body.style.overflow = '';
+        });
+      });
+    });
+
+  </script>
+</body>
+</html>

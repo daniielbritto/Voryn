@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Voryn — Serviços</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue: #1E3A8A; --blue-dark: #162D6E; --blue-light: #EEF2FF;
+      --black: #0A0A0A; --gray-900: #111827; --gray-700: #374151;
+      --gray-500: #6B7280; --gray-200: #E5E7EB; --gray-100: #F9FAFB; --white: #FFFFFF;
+      --font-main: 'Sora', sans-serif; --font-body: 'Inter', sans-serif;
+    }
+    body { font-family: var(--font-body); color: var(--gray-900); background: var(--white); }
+
+    nav {
+      position: sticky; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.97); border-bottom: 1px solid var(--gray-200);
+      backdrop-filter: blur(12px);
+    }
+    .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .nav-logo { font-family: var(--font-main); font-size: 1.5rem; font-weight: 700; color: var(--black); text-decoration: none; }
+    .nav-logo span { color: var(--blue); }
+    .nav-links { display: flex; gap: 8px; align-items: center; }
+    .nav-links a { font-family: var(--font-main); font-size: 0.82rem; font-weight: 500; color: var(--gray-700); text-decoration: none; padding: 6px 14px; border-radius: 4px; letter-spacing: 0.03em; text-transform: uppercase; transition: all 0.2s; }
+    .nav-links a:hover { color: var(--blue); background: var(--blue-light); }
+    .nav-links a.active { color: var(--white); background: var(--blue); }
+    .nav-cta { font-family: var(--font-main); font-size: 0.82rem; font-weight: 600; background: var(--blue); color: var(--white); padding: 9px 22px; border-radius: 4px; text-decoration: none; letter-spacing: 0.03em; text-transform: uppercase; transition: background 0.2s; }
+    .nav-cta:hover { background: var(--blue-dark); }
+
+    .page-hero {
+      padding-top: 68px;
+      background: linear-gradient(to right, rgba(10,10,10,0.75) 0%, rgba(10,10,10,0.4) 100%), url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1600&q=80') center/cover no-repeat fixed;
+      min-height: 300px; display: flex; align-items: center;
+    }
+    .page-hero-inner { max-width: 1200px; margin: 0 auto; padding: 60px 40px; }
+    .breadcrumb { font-family: var(--font-main); font-size: 0.72rem; font-weight: 500; color: rgba(255,255,255,0.6); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .breadcrumb a { color: rgba(255,255,255,0.6); text-decoration: none; }
+    .breadcrumb::before { content: ''; width: 28px; height: 2px; background: var(--blue); display: block; }
+    .page-hero h1 { font-family: var(--font-main); font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; color: var(--white); letter-spacing: -1px; max-width: 560px; }
+
+    .section-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .section-eyebrow::before { content: ''; width: 36px; height: 4px; background: var(--blue); border-radius: 2px; }
+    .section-eyebrow span { font-family: var(--font-main); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); }
+
+    /* SERVICES MAIN */
+    .services-main { padding: 90px 0; }
+    .services-main-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+    .section-intro { margin-bottom: 60px; }
+    .section-intro h2 { font-family: var(--font-main); font-size: 1.8rem; font-weight: 700; color: var(--gray-900); letter-spacing: -0.6px; margin-bottom: 14px; }
+    .section-intro p { font-size: 0.95rem; color: var(--gray-500); max-width: 540px; line-height: 1.7; }
+
+    .service-block {
+      display: grid; grid-template-columns: 80px 1fr; gap: 40px;
+      padding: 50px 0; border-bottom: 1px solid var(--gray-200); align-items: start;
+    }
+    .service-block:last-child { border-bottom: none; }
+    .sb-number {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 6px; min-width: 80px; padding-top: 4px;
+    }
+    .sb-content h3 { font-family: var(--font-main); font-size: 1.4rem; font-weight: 700; color: var(--gray-900); letter-spacing: -0.4px; margin-bottom: 12px; }
+    .sb-content p { font-size: 0.93rem; color: var(--gray-500); line-height: 1.75; margin-bottom: 24px; max-width: 640px; }
+    .sb-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      background: var(--blue-light); color: var(--blue); font-family: var(--font-main);
+      font-size: 0.72rem; font-weight: 600; padding: 5px 12px; border-radius: 2px;
+      letter-spacing: 0.04em; text-transform: uppercase;
+    }
+
+    /* WHY US */
+    .why-us { background: var(--gray-900); padding: 80px 0; }
+    .why-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+    .why-header { margin-bottom: 50px; }
+    .why-header .section-eyebrow::before { background: rgba(255,255,255,0.2); }
+    .why-header .section-eyebrow span { color: rgba(255,255,255,0.5); }
+    .why-header h2 { font-family: var(--font-main); font-size: 1.8rem; font-weight: 700; color: var(--white); letter-spacing: -0.6px; }
+    .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(255,255,255,0.06); border-radius:8px; overflow:hidden; }
+    .why-card { background: var(--gray-900); padding: 36px 28px; }
+    .why-icon { font-size: 1.4rem; margin-bottom: 16px; }
+    .why-title { font-family: var(--font-main); font-size: 1rem; font-weight: 600; color: var(--white); margin-bottom: 10px; }
+    .why-text { font-size: 0.85rem; color: rgba(255,255,255,0.55); line-height: 1.65; }
+
+    /* CTA STRIP */
+    .cta-strip { background: var(--blue); padding: 70px 0; }
+    .cta-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+    .cta-inner h2 { font-family: var(--font-main); font-size: 1.6rem; font-weight: 700; color: var(--white); letter-spacing: -0.5px; max-width: 480px; }
+    .btn-white { background: var(--white); color: var(--blue); font-family: var(--font-main); font-size: 0.85rem; font-weight: 700; padding: 14px 32px; border-radius: 4px; text-decoration: none; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; transition: opacity 0.2s; }
+    .btn-white:hover { opacity: 0.9; }
+
+    footer { background: var(--gray-900); padding: 50px 0 30px; border-top: 1px solid rgba(255,255,255,0.06); }
+    .footer-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+    .footer-logo { font-family: var(--font-main); font-size: 1.3rem; font-weight: 700; color: var(--white); text-decoration: none; }
+    .footer-logo span { color: var(--blue); }
+    .footer-copy { font-size: 0.8rem; color: var(--gray-500); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 0.8rem; color: var(--gray-500); text-decoration: none; font-family: var(--font-main); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 500; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--white); }
+
+
+    /* ─── HAMBURGER ─── */
+    .nav-hamburger {
+      display: none; flex-direction: column; justify-content: center; gap: 5px;
+      width: 40px; height: 40px; background: none; border: none; cursor: pointer;
+      padding: 8px; border-radius: 6px; transition: background 0.2s;
+    }
+    .nav-hamburger:hover { background: var(--blue-light); }
+    .nav-hamburger span {
+      display: block; width: 22px; height: 2px; background: var(--gray-900);
+      border-radius: 2px; transition: all 0.3s;
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ─── MOBILE MENU DRAWER ─── */
+    .mobile-menu {
+      display: flex; flex-direction: column;
+      position: fixed; top: 68px; left: 0; right: 0; bottom: 0;
+      background: rgba(255,255,255,0.99); backdrop-filter: blur(16px);
+      z-index: 99; padding: 32px 28px; gap: 8px;
+      border-top: 1px solid var(--gray-200);
+      visibility: hidden; opacity: 0; transform: translateY(-10px);
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+      pointer-events: none;
+    }
+    .mobile-menu.open { visibility: visible; opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .mobile-menu a {
+      font-family: var(--font-main); font-size: 1.15rem; font-weight: 600;
+      color: var(--gray-900); text-decoration: none; padding: 14px 0;
+      border-bottom: 1px solid var(--gray-200); letter-spacing: -0.2px;
+      transition: color 0.2s;
+    }
+    .mobile-menu a:last-of-type { border-bottom: none; }
+    .mobile-menu a:hover, .mobile-menu a.active { color: var(--blue); }
+    .mobile-menu .mobile-cta {
+      margin-top: 16px; background: var(--blue); color: var(--white) !important;
+      text-align: center; padding: 16px !important; border-radius: 8px;
+      border: none !important; font-size: 0.9rem !important;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+      .service-block { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+      .cta-inner { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(48px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Voryn</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="sobre.html">Quem Somos</a>
+        <a href="servicos.html" class="active">Serviços</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="contato.html">Contato</a>
+      </div>
+      <button class="nav-hamburger" id="hamburger" aria-label="Menu" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="contato.html" class="nav-cta">Solicitar Orçamento</a>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="sobre.html">Quem Somos</a>
+    <a href="servicos.html" class="active">Serviços</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="contato.html">Contato</a>
+    <a href="contato.html" class="mobile-cta">Solicitar Orçamento</a>
+  </div>
+
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <h1>Tecnologia & Vendas</h1>
+    </div>
+  </section>
+
+  <section class="services-main">
+    <div class="services-main-inner">
+      <div class="section-intro">
+        <div class="section-eyebrow reveal"><span>Tecnologia</span></div>
+        <h2 class="reveal reveal-delay-1">Soluções digitais que estruturam seu negócio</h2>
+        <p>Desenvolvemos sistemas, sites e aplicações com foco em qualidade, prazo e impacto real no seu dia a dia.</p>
+      </div>
+
+      <div class="service-block">
+        <div class="sb-number">
+          <div style="width:42px; height:42px; background:rgba(30,58,138,0.08); border-radius:8px; display:flex; align-items:center; justify-content:center; margin-bottom:8px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z M9 22V12h6v10"/></svg>
+          </div>
+          <span style="font-family:var(--font-mono); font-size:0.7rem; font-weight:700; color:var(--blue); letter-spacing:0.1em;">01</span>
+        </div>
+        <div class="sb-content reveal">
+          <h3>Criação de Sites Institucionais</h3>
+          <p>Desenvolvemos sites institucionais modernos, rápidos e responsivos que transmitem autoridade e profissionalismo. Cada projeto é criado do zero, com identidade visual alinhada ao seu negócio, estrutura otimizada para SEO e experiência de usuário pensada para converter visitantes em clientes.</p>
+          <div class="sb-tags">
+            <span class="tag">Design Responsivo</span>
+            <span class="tag">SEO Técnico</span>
+            <span class="tag">Landing Pages</span>
+            <span class="tag">Alta Performance</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-block">
+        <div class="sb-number">
+          <div style="width:42px; height:42px; background:rgba(30,58,138,0.08); border-radius:8px; display:flex; align-items:center; justify-content:center; margin-bottom:8px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+          </div>
+          <span style="font-family:var(--font-mono); font-size:0.7rem; font-weight:700; color:var(--blue); letter-spacing:0.1em;">02</span>
+        </div>
+        <div class="sb-content reveal">
+          <h3>Desenvolvimento de Dashboards</h3>
+          <p>Criamos dashboards completos e personalizados para gestão de negócios. Com painéis intuitivos, seus dados de faturamento, clientes, agendamentos e comissões ficam organizados em um só lugar — disponíveis em tempo real, de qualquer dispositivo.</p>
+          <div class="sb-tags">
+            <span class="tag">Gestão Financeira</span>
+            <span class="tag">Agendamento</span>
+            <span class="tag">Controle de Clientes</span>
+            <span class="tag">Relatórios</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-block">
+        <div class="sb-number">
+          <div style="width:42px; height:42px; background:rgba(30,58,138,0.08); border-radius:8px; display:flex; align-items:center; justify-content:center; margin-bottom:8px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+          </div>
+          <span style="font-family:var(--font-mono); font-size:0.7rem; font-weight:700; color:var(--blue); letter-spacing:0.1em;">03</span>
+        </div>
+        <div class="sb-content reveal">
+          <h3>Aplicações Personalizadas</h3>
+          <p>Quando soluções prontas não atendem, desenvolvemos aplicações sob medida. Desde sistemas de controle interno até plataformas de atendimento ao cliente, construímos exatamente o que seu negócio precisa, com escalabilidade e segurança desde o primeiro dia.</p>
+          <div class="sb-tags">
+            <span class="tag">Desenvolvimento Web</span>
+            <span class="tag">Automação</span>
+            <span class="tag">Integrações</span>
+            <span class="tag">Escalável</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-block">
+        <div class="sb-number" style="display:flex; flex-direction:column; align-items:center; gap:6px; min-width:80px; padding-top:4px;">
+          <div style="width:42px; height:42px; background:rgba(30,58,138,0.08); border-radius:8px; display:flex; align-items:center; justify-content:center; margin-bottom:8px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+          <span style="font-family:var(--font-mono); font-size:0.7rem; font-weight:700; color:var(--blue); letter-spacing:0.1em;">04</span>
+        </div>
+        <div class="sb-content reveal">
+          <h3>Agência Completa: Tecnologia + Vendas</h3>
+          <p>Para quem quer crescer de verdade, oferecemos um pacote completo que une desenvolvimento digital com estratégia de marketing. Seu site, sistema e campanhas trabalhando juntos, com uma equipe só e uma visão integrada do seu negócio.</p>
+          <div class="sb-tags">
+            <span class="tag">Site + Marketing</span>
+            <span class="tag">Tráfego Pago</span>
+            <span class="tag">CRM & Automação</span>
+            <span class="tag">Gestão Completa</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARKETING & VENDAS -->
+  <section style="padding:90px 0; background:var(--gray-900);">
+    <div style="max-width:1200px; margin:0 auto; padding:0 40px;">
+      <div class="section-eyebrow reveal" style="margin-bottom:20px;">
+        <span style="color:#93C5FD;">Marketing & Vendas</span>
+      </div>
+      <h2 class="reveal reveal-delay-1" style="font-family:var(--font-main); font-size:1.9rem; font-weight:700; color:var(--white); letter-spacing:-0.7px; line-height:1.2; margin-bottom:16px;">Estratégias para vender mais todos os dias</h2>
+      <p class="reveal reveal-delay-2" style="font-size:0.93rem; color:rgba(255,255,255,0.55); line-height:1.8; max-width:560px; margin-bottom:60px;">Além de desenvolver sua tecnologia, a Voryn cuida da sua estratégia de vendas — do anúncio ao CRM, do conteúdo à consultoria.</p>
+
+      <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:2px; background:rgba(255,255,255,0.06); border-radius:12px; overflow:hidden;">
+
+        <div class="reveal reveal-delay-1" style="background:var(--gray-900); padding:40px 36px;">
+          <div style="display:flex; align-items:flex-start; gap:20px;">
+            <div style="width:48px; height:48px; background:rgba(30,58,138,0.4); border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </div>
+            <div>
+              <div style="font-family:var(--font-mono); font-size:0.6rem; color:#93C5FD; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:8px;">04</div>
+              <h3 style="font-family:var(--font-main); font-size:1.15rem; font-weight:700; color:var(--white); margin-bottom:12px;">Gestão de Tráfego Pago</h3>
+              <p style="font-size:0.88rem; color:rgba(255,255,255,0.55); line-height:1.75; margin-bottom:20px;">Criamos e gerenciamos campanhas no Google Ads e Meta Ads (Instagram e Facebook) com foco em atrair clientes qualificados e maximizar o retorno sobre cada real investido.</p>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <span style="font-family:var(--font-mono); font-size:0.62rem; color:#93C5FD; background:rgba(59,130,246,0.12); padding:4px 10px; border-radius:4px;">Google Ads</span>
+                <span style="font-family:var(--font-mono); font-size:0.62rem; color:#93C5FD; background:rgba(59,130,246,0.12); padding:4px 10px; border-radius:4px;">Meta Ads</span>
+                <span style="font-family:var(--font-mono); font-size:0.62rem; color:#93C5FD; background:rgba(59,130,246,0.12); padding:4px 10px; border-radius:4px;">Relatórios</span>
+                <span style="font-family:var(--font-mono); font-size:0.62rem; color:#93C5FD; background:rgba(59,130,246,0.12); padding:4px 10px; border-radius:4px;">ROI</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-2" style="background:var(--gray-900); padding:40px 36px;">
+          <div style="display:flex; align-items:flex-start; gap:20px;">
+            <div style="width:48px; height:48px; background:rgba(30,58,138,0.4); border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </div>
+            <div>
+              <div style="font-family:var(--font-mono); font-size:0.6rem; color:#93C5FD; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:8px;">05</div>
+              <h3 style="font-family:var(--font-main); font-size:1.15rem; font-weight:700; color:var(--white); margin-bottom:12px;">Marketing de Conteúdo</h3>
+              <p style="font-size:0.88rem; color:rgba(255,255,255,0.55); line-height:1.75; margin-bottom:20px;">Planejamento e produção de conteúdo estratégico para redes sociais que posiciona sua marca, gera autoridade e converte seguidores em clientes fiéis.</p>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <span style="font-family:var(--font-mono); font-size:0.62rem; color:#93C5FD; background:rgba(59,130,246,0.12); padding:4px 10px; border-radius:4px;">Instagram</span>
+                <span style="font-family:var(--font-mono); font-size:0.62rem; color:#93C5FD; background:rgba(59,130,246,0.12); padding:4px 10px; border-radius:4px;">Copywriting</span>
+                <span style="font-family:var(--font-mono); font-size:0.62rem; color:#93C5FD; background:rgba(59,130,246,0.12); padding:4px 10px; border-radius:4px;">Calendário</span>
+                <span style="font-family:var(--font-mono); font-size:0.62rem; color:#93C5FD; background:rgba(59,130,246,0.12); padding:4px 10px; border-radius:4px;">Métricas</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-3" style="background:var(--gray-900); padding:40px 36px;">
+          <div style="display:flex; align-items:flex-start; gap:20px;">
+            <div style="width:48px; height:48px; background:rgba(30,58,138,0.4); border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            </div>
+            <div>
+              <div style="font-family:var(--font-mono); font-size:0.6rem; color:#93C5FD; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:8px;">06</div>
+              <h3 style="font-family:var(--font-main); font-size:1.15rem; font-weight:700; color:var(--white); margin-bottom:12px;">Consultoria de Vendas</h3>
+              <p style="font-size:0.88rem; color:rgba(255,255,255,0.55); line-height:1.75; margin-bottom:20px;">Analisamos seu funil comercial, identificamos gargalos e traçamos um plano de ação concreto para aumentar suas conversões e receita recorrente.</p>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <span style="font-family:var(--font-mono); font-size:0.62rem; color:#93C5FD; background:rgba(59,130,246,0.12); padding:4px 10px; border-radius:4px;">Funil</span>
+                <span style="font-family:var(--font-mono); font-size:0.62rem; color:#93C5FD; background:rgba(59,130,246,0.12); padding:4px 10px; border-radius:4px;">Estratégia</span>
+                <span style="font-family:var(--font-mono); font-size:0.62rem; color:#93C5FD; background:rgba(59,130,246,0.12); padding:4px 10px; border-radius:4px;">Conversão</span>
+                <span style="font-family:var(--font-mono); font-size:0.62rem; color:#93C5FD; background:rgba(59,130,246,0.12); padding:4px 10px; border-radius:4px;">Acompanhamento</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-4" style="background:var(--gray-900); padding:40px 36px;">
+          <div style="display:flex; align-items:flex-start; gap:20px;">
+            <div style="width:48px; height:48px; background:rgba(30,58,138,0.4); border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div>
+              <div style="font-family:var(--font-mono); font-size:0.6rem; color:#93C5FD; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:8px;">07</div>
+              <h3 style="font-family:var(--font-main); font-size:1.15rem; font-weight:700; color:var(--white); margin-bottom:12px;">Automação de Vendas & CRM</h3>
+              <p style="font-size:0.88rem; color:rgba(255,255,255,0.55); line-height:1.75; margin-bottom:20px;">Implementamos ferramentas de CRM e automações de follow-up para que nenhum lead se perca. Seu time foca em fechar, o sistema cuida do resto.</p>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <span style="font-family:var(--font-mono); font-size:0.62rem; color:#93C5FD; background:rgba(59,130,246,0.12); padding:4px 10px; border-radius:4px;">CRM</span>
+                <span style="font-family:var(--font-mono); font-size:0.62rem; color:#93C5FD; background:rgba(59,130,246,0.12); padding:4px 10px; border-radius:4px;">Automação</span>
+                <span style="font-family:var(--font-mono); font-size:0.62rem; color:#93C5FD; background:rgba(59,130,246,0.12); padding:4px 10px; border-radius:4px;">Follow-up</span>
+                <span style="font-family:var(--font-mono); font-size:0.62rem; color:#93C5FD; background:rgba(59,130,246,0.12); padding:4px 10px; border-radius:4px;">Pipeline</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESSO DE TRABALHO -->
+  <section style="padding:80px 0; background:var(--gray-100);">
+    <div style="max-width:1200px; margin:0 auto; padding:0 40px;">
+      <div class="section-eyebrow reveal"><span>Processo</span></div>
+      <h2 class="reveal reveal-delay-1" style="font-family:var(--font-main); font-size:1.8rem; font-weight:700; color:var(--gray-900); letter-spacing:-0.6px; margin-bottom:10px;">Como entregamos seu projeto</h2>
+      <p class="reveal reveal-delay-2" style="font-size:0.93rem; color:var(--gray-500); max-width:500px; line-height:1.7; margin-bottom:50px;">Cada projeto segue uma metodologia clara que garante qualidade, prazo e comunicação em todas as etapas.</p>
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:24px;">
+        <div class="reveal reveal-delay-1" style="background:var(--white); border:1px solid var(--gray-200); border-radius:8px; padding:32px 24px; position:relative;">
+          <div style="font-family:var(--font-main); font-size:3rem; font-weight:700; color:var(--gray-200); line-height:1; margin-bottom:16px;">01</div>
+          <h3 style="font-family:var(--font-main); font-size:1rem; font-weight:700; color:var(--gray-900); margin-bottom:8px;">Reunião Inicial</h3>
+          <p style="font-size:0.83rem; color:var(--gray-500); line-height:1.65;">Entendemos suas necessidades, objetivos e o contexto do seu negócio.</p>
+        </div>
+        <div class="reveal reveal-delay-2" style="background:var(--white); border:1px solid var(--gray-200); border-radius:8px; padding:32px 24px;">
+          <div style="font-family:var(--font-main); font-size:3rem; font-weight:700; color:var(--gray-200); line-height:1; margin-bottom:16px;">02</div>
+          <h3 style="font-family:var(--font-main); font-size:1rem; font-weight:700; color:var(--gray-900); margin-bottom:8px;">Proposta & Escopo</h3>
+          <p style="font-size:0.83rem; color:var(--gray-500); line-height:1.65;">Definimos escopo, prazo, investimento e apresentamos a proposta detalhada.</p>
+        </div>
+        <div class="reveal reveal-delay-3" style="background:var(--blue); border-radius:8px; padding:32px 24px;">
+          <div style="font-family:var(--font-main); font-size:3rem; font-weight:700; color:rgba(255,255,255,0.2); line-height:1; margin-bottom:16px;">03</div>
+          <h3 style="font-family:var(--font-main); font-size:1rem; font-weight:700; color:var(--white); margin-bottom:8px;">Desenvolvimento</h3>
+          <p style="font-size:0.83rem; color:rgba(255,255,255,0.75); line-height:1.65;">Construção com entregas parciais e comunicação constante para validação.</p>
+        </div>
+        <div class="reveal reveal-delay-4" style="background:var(--white); border:1px solid var(--gray-200); border-radius:8px; padding:32px 24px;">
+          <div style="font-family:var(--font-main); font-size:3rem; font-weight:700; color:var(--gray-200); line-height:1; margin-bottom:16px;">04</div>
+          <h3 style="font-family:var(--font-main); font-size:1rem; font-weight:700; color:var(--gray-900); margin-bottom:8px;">Entrega & Suporte</h3>
+          <p style="font-size:0.83rem; color:var(--gray-500); line-height:1.65;">Publicação, treinamento e acompanhamento pós-entrega contínuo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="why-us">
+    <div class="why-inner">
+      <div class="why-header">
+        <div class="section-eyebrow reveal"><span>Diferenciais</span></div>
+        <h2 class="reveal reveal-delay-1">Por que escolher a Voryn</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card reveal reveal-delay-1">
+          <div class="why-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+          <div class="why-title">Entrega ágil</div>
+          <div class="why-text">Processos otimizados que garantem projetos no prazo, sem comprometer a qualidade.</div>
+        </div>
+        <div class="why-card reveal reveal-delay-2">
+          <div class="why-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+          <div class="why-title">Foco em resultado</div>
+          <div class="why-text">Cada decisão é tomada com base no impacto real para o seu negócio.</div>
+        </div>
+        <div class="why-card reveal reveal-delay-3">
+          <div class="why-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div>
+          <div class="why-title">Suporte contínuo</div>
+          <div class="why-text">Após a entrega, continuamos ao seu lado para ajustes, evoluções e suporte técnico.</div>
+        </div>
+        <div class="why-card reveal reveal-delay-4">
+          <div class="why-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l2 2 4-4"/></svg></div>
+          <div class="why-title">100% personalizado</div>
+          <div class="why-text">Nenhum projeto é igual. Cada solução é criada exclusivamente para você.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div class="cta-inner">
+      <h2 class="reveal reveal-delay-1">Pronto para transformar seu negócio com tecnologia?</h2>
+      <a href="contato.html" class="btn-white">Fale Conosco</a>
+    </div>
+  </section>
+
+  <footer style="background:var(--gray-900); padding:60px 0 0;">
+    <div style="max-width:1200px; margin:0 auto; padding:0 40px;">
+      <div style="display:grid; grid-template-columns:1.8fr 1fr 1fr; gap:60px; padding-bottom:50px; border-bottom:1px solid rgba(255,255,255,0.08);">
+        <div>
+          <a href="index.html" class="footer-logo" style="display:block; margin-bottom:16px;">Voryn</a>
+          <p style="font-size:0.85rem; color:rgba(255,255,255,0.45); line-height:1.7; max-width:280px;">Tecnologia sob medida para empresas que querem crescer com inteligência e eficiência.</p>
+        </div>
+        <div>
+          <div style="font-family:var(--font-main); font-size:0.72rem; font-weight:600; color:rgba(255,255,255,0.3); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:20px;">Navegação</div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <a href="sobre.html" style="font-size:0.85rem; color:rgba(255,255,255,0.6); text-decoration:none; font-family:var(--font-main);">Quem Somos</a>
+            <a href="servicos.html" style="font-size:0.85rem; color:rgba(255,255,255,0.6); text-decoration:none; font-family:var(--font-main);">Serviços</a>
+            <a href="dashboard.html" style="font-size:0.85rem; color:rgba(255,255,255,0.6); text-decoration:none; font-family:var(--font-main);">Dashboard</a>
+            <a href="contato.html" style="font-size:0.85rem; color:rgba(255,255,255,0.6); text-decoration:none; font-family:var(--font-main);">Contato</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-family:var(--font-main); font-size:0.72rem; font-weight:600; color:rgba(255,255,255,0.3); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:20px;">Contato</div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <span style="font-size:0.85rem; color:rgba(255,255,255,0.6); font-family:var(--font-main);">voryn.suporte@gmail.com</span>
+            <span style="font-size:0.85rem; color:rgba(255,255,255,0.6); font-family:var(--font-main);">(11) 99999-0000</span>
+            <span style="font-size:0.85rem; color:rgba(255,255,255,0.6); font-family:var(--font-main);">Rio de Janeiro, RJ</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; padding:24px 0; flex-wrap:wrap; gap:12px;">
+        <div style="font-size:0.78rem; color:rgba(255,255,255,0.3);">© 2026 Voryn Tecnologia. Todos os direitos reservados.</div>
+        <div style="font-size:0.78rem; color:rgba(255,255,255,0.3); font-family:var(--font-main);">Rio de Janeiro · Brasil</div>
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+    // Scroll Reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        } else {
+          entry.target.classList.remove('visible');
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    revealEls.forEach(el => observer.observe(el));
+    // ── Mobile Menu ──────────────────────────────────────────────
+    function toggleMenu() {
+      var btn  = document.getElementById('hamburger');
+      var menu = document.getElementById('mobileMenu');
+      if (!btn || !menu) return;
+      var isOpen = menu.classList.contains('open');
+      btn.classList.toggle('open', !isOpen);
+      menu.classList.toggle('open', !isOpen);
+      document.body.style.overflow = isOpen ? '' : 'hidden';
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('.mobile-menu a').forEach(function(a) {
+        a.addEventListener('click', function() {
+          var btn  = document.getElementById('hamburger');
+          var menu = document.getElementById('mobileMenu');
+          if (btn)  btn.classList.remove('open');
+          if (menu) menu.classList.remove('open');
+          document.body.style.overflow = '';
+        });
+      });
+    });
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Voryn — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue: #1E3A8A; --blue-dark: #162D6E; --blue-light: #EEF2FF;
+      --black: #0A0A0A; --gray-900: #111827; --gray-700: #374151;
+      --gray-500: #6B7280; --gray-200: #E5E7EB; --gray-100: #F9FAFB; --white: #FFFFFF;
+      --font-main: 'Sora', sans-serif; --font-body: 'Inter', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+    body { font-family: var(--font-body); color: var(--gray-900); background: var(--white); }
+
+    nav { position: sticky; top: 0; left: 0; right: 0; z-index: 100; background: rgba(255,255,255,0.97); border-bottom: 1px solid var(--gray-200); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .nav-logo { font-family: var(--font-main); font-size: 1.5rem; font-weight: 700; color: var(--black); text-decoration: none; }
+    .nav-logo span { color: var(--blue); }
+    .nav-links { display: flex; gap: 8px; align-items: center; }
+    .nav-links a { font-family: var(--font-main); font-size: 0.82rem; font-weight: 500; color: var(--gray-700); text-decoration: none; padding: 6px 14px; border-radius: 4px; letter-spacing: 0.03em; text-transform: uppercase; transition: all 0.2s; }
+    .nav-links a:hover { color: var(--blue); background: var(--blue-light); }
+    .nav-links a.active { color: var(--white); background: var(--blue); }
+    .nav-cta { font-family: var(--font-main); font-size: 0.82rem; font-weight: 600; background: var(--blue); color: var(--white); padding: 9px 22px; border-radius: 4px; text-decoration: none; letter-spacing: 0.03em; text-transform: uppercase; transition: background 0.2s; }
+    .nav-cta:hover { background: var(--blue-dark); }
+
+    .page-hero {
+      background: linear-gradient(to right, rgba(17,24,39,0.9) 0%, rgba(17,24,39,0.6) 100%), url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1600&q=80') center/cover no-repeat;
+      min-height: 300px; display: flex; align-items: center;
+    }
+    .page-hero-inner { max-width: 1200px; margin: 0 auto; padding: 60px 40px; }
+    .breadcrumb { font-family: var(--font-main); font-size: 0.72rem; font-weight: 500; color: rgba(255,255,255,0.6); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .breadcrumb a { color: rgba(255,255,255,0.6); text-decoration: none; }
+    .breadcrumb::before { content: ''; width: 28px; height: 2px; background: var(--blue); display: block; }
+    .page-hero h1 { font-family: var(--font-main); font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; color: var(--white); letter-spacing: -1px; max-width: 600px; margin-bottom: 12px; }
+    .page-hero p { font-size: 1rem; color: rgba(255,255,255,0.7); max-width: 520px; line-height: 1.6; }
+
+    .section-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .section-eyebrow::before { content: ''; width: 36px; height: 4px; background: var(--blue); border-radius: 2px; }
+    .section-eyebrow span { font-family: var(--font-main); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); }
+
+    /* INTRO */
+    .intro-section { padding: 80px 0; }
+    .intro-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .intro-text h2 { font-family: var(--font-main); font-size: 1.8rem; font-weight: 700; color: var(--gray-900); letter-spacing: -0.6px; margin-bottom: 18px; }
+    .intro-text p { font-size: 0.93rem; color: var(--gray-500); line-height: 1.75; margin-bottom: 12px; }
+
+    /* MOCK DASHBOARD VISUAL */
+    .dash-mock {
+      background: var(--gray-900); border-radius: 8px; padding: 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    }
+    .dash-topbar { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+    .dash-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dash-dot:nth-child(1) { background: #FF5F57; }
+    .dash-dot:nth-child(2) { background: #FFBD2E; }
+    .dash-dot:nth-child(3) { background: #28C840; }
+    .dash-title { font-family: var(--font-main); font-size: 0.75rem; color: rgba(255,255,255,0.4); margin-left: 8px; }
+    .dash-stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .ds-card { background: rgba(255,255,255,0.05); padding: 14px; border-radius: 4px; }
+    .ds-card.blue { background: var(--blue); }
+    .ds-num { font-family: var(--font-main); font-size: 1.2rem; font-weight: 700; color: #fff; }
+    .ds-lbl { font-size: 0.68rem; color: rgba(255,255,255,0.5); margin-top: 2px; }
+    .ds-card.blue .ds-lbl { color: rgba(255,255,255,0.8); }
+    .dash-bar { background: rgba(255,255,255,0.04); border-radius: 4px; padding: 14px; }
+    .db-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .db-title { font-family: var(--font-main); font-size: 0.72rem; color: rgba(255,255,255,0.5); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+    .bars { display: flex; align-items: flex-end; gap: 6px; height: 60px; }
+    .bar { background: rgba(30,58,138,0.4); border-radius: 2px 2px 0 0; flex: 1; transition: background 0.2s; }
+    .bar:nth-child(3), .bar:nth-child(5) { background: var(--blue); }
+
+    /* FEATURES GRID */
+    .features-section { background: var(--gray-100); padding: 80px 0; }
+    .features-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+    .features-header { margin-bottom: 50px; }
+    .features-header h2 { font-family: var(--font-main); font-size: 1.8rem; font-weight: 700; color: var(--gray-900); letter-spacing: -0.6px; }
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--gray-200); }
+    .feat-card { background: var(--white); padding: 36px 30px; }
+    .feat-icon { font-size: 1.5rem; margin-bottom: 16px; }
+    .feat-title { font-family: var(--font-main); font-size: 1.0rem; font-weight: 700; color: var(--gray-900); margin-bottom: 10px; }
+    .feat-desc { font-size: 0.86rem; color: var(--gray-500); line-height: 1.65; }
+    .feat-badge {
+      display: inline-block; background: var(--blue-light); color: var(--blue);
+      font-family: var(--font-main); font-size: 0.65rem; font-weight: 700;
+      padding: 3px 8px; border-radius: 2px; letter-spacing: 0.06em;
+      text-transform: uppercase; margin-bottom: 12px;
+    }
+
+    /* BENEFITS */
+    .benefits-section { padding: 80px 0; }
+    .benefits-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+    .benefits-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 50px; }
+    .benefit-item { text-align: center; padding: 36px 20px; border: 1px solid var(--gray-200); border-radius: 4px; }
+    .benefit-item:first-child { border-color: var(--blue); background: var(--blue-light); }
+    .benefit-num { font-family: var(--font-main); font-size: 2rem; font-weight: 700; color: var(--blue); margin-bottom: 8px; }
+    .benefit-text { font-size: 0.82rem; color: var(--gray-500); line-height: 1.5; }
+
+    /* CTA */
+    .cta-strip { background: var(--blue); padding: 70px 0; }
+    .cta-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+    .cta-inner h2 { font-family: var(--font-main); font-size: 1.6rem; font-weight: 700; color: var(--white); letter-spacing: -0.5px; max-width: 480px; }
+    .btn-white { background: var(--white); color: var(--blue); font-family: var(--font-main); font-size: 0.85rem; font-weight: 700; padding: 14px 32px; border-radius: 4px; text-decoration: none; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; transition: opacity 0.2s; }
+    .btn-white:hover { opacity: 0.9; }
+
+    footer { background: var(--gray-900); padding: 50px 0 30px; border-top: 1px solid rgba(255,255,255,0.06); }
+    .footer-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+    .footer-logo { font-family: var(--font-main); font-size: 1.3rem; font-weight: 700; color: var(--white); text-decoration: none; }
+    .footer-logo span { color: var(--blue); }
+    .footer-copy { font-size: 0.8rem; color: var(--gray-500); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 0.8rem; color: var(--gray-500); text-decoration: none; font-family: var(--font-main); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 500; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--white); }
+
+
+    /* ─── HAMBURGER ─── */
+    .nav-hamburger {
+      display: none; flex-direction: column; justify-content: center; gap: 5px;
+      width: 40px; height: 40px; background: none; border: none; cursor: pointer;
+      padding: 8px; border-radius: 6px; transition: background 0.2s;
+    }
+    .nav-hamburger:hover { background: var(--blue-light); }
+    .nav-hamburger span {
+      display: block; width: 22px; height: 2px; background: var(--gray-900);
+      border-radius: 2px; transition: all 0.3s;
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ─── MOBILE MENU DRAWER ─── */
+    .mobile-menu {
+      display: flex; flex-direction: column;
+      position: fixed; top: 68px; left: 0; right: 0; bottom: 0;
+      background: rgba(255,255,255,0.99); backdrop-filter: blur(16px);
+      z-index: 99; padding: 32px 28px; gap: 8px;
+      border-top: 1px solid var(--gray-200);
+      visibility: hidden; opacity: 0; transform: translateY(-10px);
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+      pointer-events: none;
+    }
+    .mobile-menu.open { visibility: visible; opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .mobile-menu a {
+      font-family: var(--font-main); font-size: 1.15rem; font-weight: 600;
+      color: var(--gray-900); text-decoration: none; padding: 14px 0;
+      border-bottom: 1px solid var(--gray-200); letter-spacing: -0.2px;
+      transition: color 0.2s;
+    }
+    .mobile-menu a:last-of-type { border-bottom: none; }
+    .mobile-menu a:hover, .mobile-menu a.active { color: var(--blue); }
+    .mobile-menu .mobile-cta {
+      margin-top: 16px; background: var(--blue); color: var(--white) !important;
+      text-align: center; padding: 16px !important; border-radius: 8px;
+      border: none !important; font-size: 0.9rem !important;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+      .intro-inner { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr; }
+      .benefits-grid { grid-template-columns: 1fr 1fr; }
+      .cta-inner { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(48px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Voryn</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="sobre.html">Quem Somos</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="contato.html">Contato</a>
+      </div>
+      <button class="nav-hamburger" id="hamburger" aria-label="Menu" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="contato.html" class="nav-cta">Solicitar Orçamento</a>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="sobre.html">Quem Somos</a>
+    <a href="servicos.html">Serviços</a>
+    <a href="dashboard.html" class="active">Dashboard</a>
+    <a href="contato.html">Contato</a>
+    <a href="contato.html" class="mobile-cta">Solicitar Orçamento</a>
+  </div>
+
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <h1>Sistema de Gestão Voryn</h1>
+      <p>Um painel completo para organizar, controlar e escalar o seu negócio com inteligência.</p>
+    </div>
+  </section>
+
+  <section class="intro-section">
+    <div class="intro-inner">
+      <div class="intro-text">
+        <div class="section-eyebrow reveal"><span>O Sistema</span></div>
+        <h2 class="reveal reveal-delay-1">Gestão completa em um só lugar</h2>
+        <p>O Dashboard Voryn foi desenvolvido para atender negócios que precisam de organização real: salões de beleza, barbearias, bares, restaurantes, estúdios e muito mais.</p>
+        <p>Com uma interface intuitiva e funcionalidades pensadas para o dia a dia do seu negócio, você elimina planilhas, reduz erros e toma decisões com base em dados reais.</p>
+        <p>Tudo integrado, tudo automatizado, tudo na palma da sua mão.</p>
+      </div>
+      <div class="dash-mock">
+        <div class="dash-topbar">
+          <div class="dash-dot"></div>
+          <div class="dash-dot"></div>
+          <div class="dash-dot"></div>
+          <div class="dash-title">Voryn Dashboard — Visão Geral</div>
+        </div>
+        <div class="dash-stats-row">
+          <div class="ds-card blue">
+            <div class="ds-num">R$ 12.4k</div>
+            <div class="ds-lbl">Faturamento</div>
+          </div>
+          <div class="ds-card">
+            <div class="ds-num">R$ 3.2k</div>
+            <div class="ds-lbl">Despesas</div>
+          </div>
+          <div class="ds-card">
+            <div class="ds-num">R$ 9.2k</div>
+            <div class="ds-lbl">Lucro Líquido</div>
+          </div>
+        </div>
+        <div class="dash-stats-row">
+          <div class="ds-card">
+            <div class="ds-num">84</div>
+            <div class="ds-lbl">Agendamentos</div>
+          </div>
+          <div class="ds-card">
+            <div class="ds-num">312</div>
+            <div class="ds-lbl">Clientes</div>
+          </div>
+          <div class="ds-card">
+            <div class="ds-num">6</div>
+            <div class="ds-lbl">Profissionais</div>
+          </div>
+        </div>
+        <div class="dash-bar">
+          <div class="db-header">
+            <div class="db-title">Faturamento — Últimos 7 dias</div>
+          </div>
+          <div class="bars">
+            <div class="bar" style="height:35%"></div>
+            <div class="bar" style="height:55%"></div>
+            <div class="bar" style="height:80%"></div>
+            <div class="bar" style="height:45%"></div>
+            <div class="bar" style="height:95%"></div>
+            <div class="bar" style="height:60%"></div>
+            <div class="bar" style="height:70%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features-section">
+    <div class="features-inner">
+      <div class="features-header">
+        <div class="section-eyebrow reveal"><span>Funcionalidades</span></div>
+        <h2 class="reveal reveal-delay-1">Tudo que seu negócio precisa</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feat-card">
+          <span class="feat-badge">Clientes</span>
+          <div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+          <div class="feat-title">Cadastro de Clientes</div>
+          <div class="feat-desc">Cadastre clientes com histórico completo de visitas, preferências, profissionais favoritos e muito mais.</div>
+        </div>
+        <div class="feat-card">
+          <span class="feat-badge">Agendamento</span>
+          <div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+          <div class="feat-title">Sistema de Agendamento</div>
+          <div class="feat-desc">Agendamentos organizados por profissional, horário e serviço. Sem conflitos, sem confusão.</div>
+        </div>
+        <div class="feat-card">
+          <span class="feat-badge">Financeiro</span>
+          <div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+          <div class="feat-title">Registro de Pagamentos</div>
+          <div class="feat-desc">Registre pagamentos em dinheiro, cartão ou PIX e acompanhe tudo em tempo real.</div>
+        </div>
+        <div class="feat-card">
+          <span class="feat-badge">Histórico</span>
+          <div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <div class="feat-title">Histórico de Compras</div>
+          <div class="feat-desc">Acesse o histórico completo de cada cliente: serviços realizados, valores pagos e datas.</div>
+        </div>
+        <div class="feat-card">
+          <span class="feat-badge">Equipe</span>
+          <div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 10 12 5 17 10"/><line x1="12" y1="5" x2="12" y2="19"/></svg></div>
+          <div class="feat-title">Controle de Comissão</div>
+          <div class="feat-desc">Defina percentuais por profissional e o sistema calcula automaticamente as comissões do período.</div>
+        </div>
+        <div class="feat-card">
+          <span class="feat-badge">Relatórios</span>
+          <div class="feat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+          <div class="feat-title">Faturamento e Lucro</div>
+          <div class="feat-desc">Visualize faturamento bruto, despesas e lucro líquido com cálculos automáticos por período.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="benefits-section">
+    <div class="benefits-inner">
+      <div class="section-eyebrow reveal"><span>Impacto Real</span></div>
+      <h2 class="reveal reveal-delay-1" style="font-family:var(--font-main);font-size:1.8rem;font-weight:700;letter-spacing:-0.6px;">Resultados que nossos clientes alcançam</h2>
+      <div class="benefits-grid">
+        <div class="benefit-item">
+          <div class="benefit-num">-80%</div>
+          <div class="benefit-text">Redução de erros em controles manuais</div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-num">+40%</div>
+          <div class="benefit-text">Aumento na organização operacional</div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-num">100%</div>
+          <div class="benefit-text">Controle de comissões automatizado</div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-num">Real</div>
+          <div class="benefit-text">Visão financeira atualizada em tempo real</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div class="cta-inner">
+      <h2 class="reveal reveal-delay-1">Quer um dashboard personalizado para o seu negócio?</h2>
+      <a href="contato.html" class="btn-white">Solicitar Demonstração</a>
+    </div>
+  </section>
+
+  <footer style="background:var(--gray-900); padding:60px 0 0;">
+    <div style="max-width:1200px; margin:0 auto; padding:0 40px;">
+      <div style="display:grid; grid-template-columns:1.8fr 1fr 1fr; gap:60px; padding-bottom:50px; border-bottom:1px solid rgba(255,255,255,0.08);">
+        <div>
+          <a href="index.html" class="footer-logo" style="display:block; margin-bottom:16px;">Voryn</a>
+          <p style="font-size:0.85rem; color:rgba(255,255,255,0.45); line-height:1.7; max-width:280px;">Tecnologia sob medida para empresas que querem crescer com inteligência e eficiência.</p>
+        </div>
+        <div>
+          <div style="font-family:var(--font-main); font-size:0.72rem; font-weight:600; color:rgba(255,255,255,0.3); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:20px;">Navegação</div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <a href="sobre.html" style="font-size:0.85rem; color:rgba(255,255,255,0.6); text-decoration:none;">Quem Somos</a>
+            <a href="servicos.html" style="font-size:0.85rem; color:rgba(255,255,255,0.6); text-decoration:none;">Serviços</a>
+            <a href="dashboard.html" style="font-size:0.85rem; color:rgba(255,255,255,0.6); text-decoration:none;">Dashboard</a>
+            <a href="contato.html" style="font-size:0.85rem; color:rgba(255,255,255,0.6); text-decoration:none;">Contato</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-family:var(--font-main); font-size:0.72rem; font-weight:600; color:rgba(255,255,255,0.3); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:20px;">Contato</div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <span style="font-size:0.85rem; color:rgba(255,255,255,0.6);">voryn.suporte@gmail.com</span>
+            <span style="font-size:0.85rem; color:rgba(255,255,255,0.6);">(11) 99999-0000</span>
+            <span style="font-size:0.85rem; color:rgba(255,255,255,0.6);">Rio de Janeiro, RJ</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; padding:24px 0; flex-wrap:wrap; gap:12px;">
+        <div style="font-size:0.78rem; color:rgba(255,255,255,0.3);">© 2026 Voryn Tecnologia. Todos os direitos reservados.</div>
+        <div style="font-size:0.78rem; color:rgba(255,255,255,0.3);">Rio de Janeiro · Brasil</div>
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+    // Scroll Reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        } else {
+          entry.target.classList.remove('visible');
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    revealEls.forEach(el => observer.observe(el));
+    // ── Mobile Menu ──────────────────────────────────────────────
+    function toggleMenu() {
+      var btn  = document.getElementById('hamburger');
+      var menu = document.getElementById('mobileMenu');
+      if (!btn || !menu) return;
+      var isOpen = menu.classList.contains('open');
+      btn.classList.toggle('open', !isOpen);
+      menu.classList.toggle('open', !isOpen);
+      document.body.style.overflow = isOpen ? '' : 'hidden';
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('.mobile-menu a').forEach(function(a) {
+        a.addEventListener('click', function() {
+          var btn  = document.getElementById('hamburger');
+          var menu = document.getElementById('mobileMenu');
+          if (btn)  btn.classList.remove('open');
+          if (menu) menu.classList.remove('open');
+          document.body.style.overflow = '';
+        });
+      });
+    });
+
+  </script>
+</body>
+</html>
